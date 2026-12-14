@@ -11,48 +11,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
-<script>(function(){var r=document.documentElement;r.classList.add('js');try{var o=JSON.parse(localStorage.getItem('srz-a11y-v2')||'null');if(o&&o.on){r.classList.add('a11y');for(var k in o)if(k!=='on')r.dataset[k]=o[k]}}catch(e){}})()</script>
+<script>(function(){var r=document.documentElement;r.classList.add('js');try{var o=JSON.parse(localStorage.getItem('srz-a11y-v3')||'null');if(o&&o.on){r.classList.add('a11y');r.dataset.fs=o.fs;r.dataset.scheme=o.scheme;r.dataset.img=o.img;r.style.setProperty('--k',o.fs/100)}}catch(e){}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
 
-<div class="a11y-panel" id="a11y-panel" role="region" aria-label="Настройки версии для слабовидящих">
+<div class="a11y-panel" id="a11y-panel" role="region" aria-label="Настройки доступности">
   <div class="wrap a11y-panel__row">
-    <div class="a11y-group" role="group" aria-label="Размер шрифта"><span>Шрифт</span>
-      <button type="button" data-set="fs" data-val="1" aria-label="Обычный размер шрифта">А</button>
-      <button type="button" data-set="fs" data-val="2" aria-label="Крупный шрифт" class="is-md">А</button>
-      <button type="button" data-set="fs" data-val="3" aria-label="Очень крупный шрифт" class="is-lg">А</button>
+    <p class="a11y-panel__title"><iconify-icon icon="tabler:eye" aria-hidden="true"></iconify-icon>Настройки доступности</p>
+    <div class="a11y-group" role="group" aria-labelledby="a11y-fs-l">
+      <span id="a11y-fs-l">Размер шрифта:</span>
+      <div class="a11y-fs">
+        <button type="button" data-fs="-1" aria-label="Уменьшить размер шрифта"><small>A</small>−</button>
+        <output data-fs-val aria-live="polite">100%</output>
+        <button type="button" data-fs="1" aria-label="Увеличить размер шрифта">A+</button>
+      </div>
     </div>
-    <div class="a11y-group" role="group" aria-label="Цветовая схема"><span>Цвет</span>
-      <button type="button" data-set="scheme" data-val="bw" class="sw sw--bw" aria-label="Чёрным по белому">Ц</button>
-      <button type="button" data-set="scheme" data-val="wb" class="sw sw--wb" aria-label="Белым по чёрному">Ц</button>
-      <button type="button" data-set="scheme" data-val="blue" class="sw sw--blue" aria-label="Тёмно-синим по голубому">Ц</button>
-      <button type="button" data-set="scheme" data-val="brown" class="sw sw--brown" aria-label="Коричневым по бежевому">Ц</button>
-      <button type="button" data-set="scheme" data-val="green" class="sw sw--green" aria-label="Зелёным по тёмно-коричневому">Ц</button>
-    </div>
-    <div class="a11y-group" role="group" aria-label="Изображения"><span>Изображения</span>
-      <button type="button" data-set="img" data-val="on">Вкл</button>
-      <button type="button" data-set="img" data-val="gray">Ч/б</button>
-      <button type="button" data-set="img" data-val="off">Выкл</button>
-    </div>
-    <div class="a11y-group" role="group" aria-label="Интервал между буквами"><span>Интервал</span>
-      <button type="button" data-set="ls" data-val="1" aria-label="Обычный интервал между буквами">1</button>
-      <button type="button" data-set="ls" data-val="2" aria-label="Увеличенный интервал между буквами">2</button>
-      <button type="button" data-set="ls" data-val="3" aria-label="Большой интервал между буквами">3</button>
-    </div>
-    <div class="a11y-group" role="group" aria-label="Межстрочный интервал"><span>Строки</span>
-      <button type="button" data-set="lh" data-val="1" aria-label="Обычный межстрочный интервал">1</button>
-      <button type="button" data-set="lh" data-val="2" aria-label="Увеличенный межстрочный интервал">1,5</button>
-      <button type="button" data-set="lh" data-val="3" aria-label="Двойной межстрочный интервал">2</button>
-    </div>
-    <div class="a11y-group" role="group" aria-label="Гарнитура"><span>Гарнитура</span>
-      <button type="button" data-set="font" data-val="sans">Без засечек</button>
-      <button type="button" data-set="font" data-val="serif">С засечками</button>
+    <div class="a11y-group" role="group" aria-labelledby="a11y-sc-l">
+      <span id="a11y-sc-l">Цветовая схема:</span>
+      <button type="button" class="sw sw--std" data-scheme="std" title="Стандартная">АА</button>
+      <button type="button" class="sw sw--wb" data-scheme="wb" title="Контрастная: белым по чёрному">АА (Чёрный)</button>
+      <button type="button" class="sw sw--yb" data-scheme="yb" title="Жёлтым по чёрному">АА (Жёлтый)</button>
+      <button type="button" class="sw sw--blue" data-scheme="blue" title="Голубым по тёмно-синему">АА (Синий)</button>
     </div>
     <div class="a11y-group a11y-group--end">
-      <button type="button" data-speak hidden><iconify-icon icon="tabler:volume" aria-hidden="true"></iconify-icon>Озвучить</button>
-      <button type="button" data-reset>Сбросить</button>
-      <button type="button" data-a11y-off><iconify-icon icon="tabler:eye-off" aria-hidden="true"></iconify-icon>Обычная версия</button>
+      <button type="button" class="a11y-img" data-img aria-pressed="false"><iconify-icon icon="tabler:photo-off" aria-hidden="true"></iconify-icon>Скрыть изображения</button>
+      <button type="button" class="a11y-close" data-a11y-off aria-label="Закрыть панель и вернуть обычную версию"><iconify-icon icon="tabler:x" aria-hidden="true"></iconify-icon></button>
     </div>
   </div>
 </div>
@@ -288,39 +272,35 @@
 <script>
 (() => {
   const root = document.documentElement;
-  // версия для слабовидящих: пост. СМ РБ №645 (ред. №797 от 23.10.2017); настройки хранятся между страницами
-  const KEY = 'srz-a11y-v2', DEF = { fs: '1', scheme: 'bw', img: 'on', ls: '1', lh: '1', font: 'sans' };
+  // версия для слабовидящих: пост. СМ РБ №645 (ред. №797 от 23.10.2017); формат панели как на erekshe-analar
+  const KEY = 'srz-a11y-v3', DEF = { fs: 100, scheme: 'std', img: 'on' }, FS_MIN = 100, FS_MAX = 200, FS_STEP = 20;
   const btnOn = document.querySelector('[data-a11y]');
-  const save = () => {
-    const o = { on: root.classList.contains('a11y') };
-    for (const k in DEF) o[k] = root.dataset[k];
-    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  const st = { ...DEF };
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  delete st.on; st.fs = +st.fs || 100;
+  const apply = () => {
+    const on = root.classList.contains('a11y');
+    root.dataset.fs = st.fs; root.dataset.scheme = st.scheme; root.dataset.img = st.img;
+    root.style.setProperty('--k', on ? st.fs / 100 : 1);
+    try { localStorage.setItem(KEY, JSON.stringify({ ...st, on })); } catch (e) {}
+    btnOn.setAttribute('aria-pressed', on);
+    document.querySelector('[data-fs-val]').textContent = st.fs + '%';
+    document.querySelector('[data-fs="-1"]').disabled = st.fs <= FS_MIN;
+    document.querySelector('[data-fs="1"]').disabled = st.fs >= FS_MAX;
+    document.querySelectorAll('[data-scheme]').forEach(b => b !== root && b.setAttribute('aria-pressed', b.dataset.scheme === st.scheme));
+    document.querySelector('button[data-img]').setAttribute('aria-pressed', st.img === 'off');
   };
-  const sync = () => {
-    btnOn.setAttribute('aria-pressed', root.classList.contains('a11y'));
-    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', root.dataset[b.dataset.set] === b.dataset.val));
-  };
-  const setAll = (o) => { for (const k in DEF) root.dataset[k] = o[k] || DEF[k]; };
-  if (root.classList.contains('a11y')) setAll(root.dataset);
   btnOn.addEventListener('click', () => {
-    const on = root.classList.toggle('a11y');
-    if (on) { setAll(root.dataset); document.getElementById('a11y-panel').querySelector('button').focus(); }
-    save(); sync();
+    if (root.classList.toggle('a11y')) document.querySelector('[data-fs="1"]').focus();
+    apply();
   });
-  document.querySelector('[data-a11y-off]').addEventListener('click', () => { root.classList.remove('a11y'); save(); sync(); btnOn.focus(); });
-  document.querySelector('[data-reset]').addEventListener('click', () => { setAll({}); save(); sync(); });
-  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { root.dataset[b.dataset.set] = b.dataset.val; save(); sync(); }));
-  const speak = document.querySelector('[data-speak]');
-  if ('speechSynthesis' in window) {
-    speak.hidden = false;
-    // выделенный текст, а без выделения вся страница; повторное нажатие останавливает
-    speak.addEventListener('click', () => {
-      if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
-      const t = String(getSelection()).trim() || document.querySelector('main').innerText;
-      const u = new SpeechSynthesisUtterance(t); u.lang = 'ru-RU'; speechSynthesis.speak(u);
-    });
-  }
-  sync();
+  document.querySelector('[data-a11y-off]').addEventListener('click', () => { root.classList.remove('a11y'); Object.assign(st, DEF); apply(); btnOn.focus(); });
+  document.querySelectorAll('[data-fs]:not(html)').forEach(b => b.addEventListener('click', () => {
+    st.fs = Math.min(FS_MAX, Math.max(FS_MIN, st.fs + FS_STEP * b.dataset.fs)); apply();
+  }));
+  document.querySelectorAll('button[data-scheme]').forEach(b => b.addEventListener('click', () => { st.scheme = b.dataset.scheme; apply(); }));
+  document.querySelector('button[data-img]').addEventListener('click', () => { st.img = st.img === 'off' ? 'on' : 'off'; apply(); });
+  apply();
 
   const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('is-open')));
