@@ -53,18 +53,25 @@
   const ro = new ResizeObserver(() => Object.entries(sized).forEach(([k, el]) => el && root.style.setProperty(k, el.offsetHeight + 'px')));
   Object.values(sized).forEach(el => el && ro.observe(el));
 
-  // слайдер только по кнопкам, без автопрокрутки
+  // слайдер листается сам без остановки; время слайда одно для таймера и заполнения шестерёнки
   const slides = [...document.querySelectorAll('.hero__slides img')];
   const dots = [...document.querySelectorAll('.hero__dots button')];
   if (slides.length > 1) {
-    let i = 0;
+    const DUR = 6000;
+    document.querySelector('.hero').style.setProperty('--slide', DUR + 'ms');
+    let i = 0, timer;
     const go = (n) => {
-      slides[i].classList.remove('is-on'); dots[i].removeAttribute('aria-current');
-      i = (n + slides.length) % slides.length;
+      n = (n + slides.length) % slides.length;
+      if (n === i) return;
+      slides.forEach(s => s.classList.remove('was-on'));
+      slides[i].classList.replace('is-on', 'was-on'); dots[i].removeAttribute('aria-current');
+      i = n;
       slides[i].classList.add('is-on'); dots[i].setAttribute('aria-current', 'true');
+      clearTimeout(timer); timer = setTimeout(() => go(i + 1), DUR);
     };
     dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
     document.querySelector('.hero__next').addEventListener('click', () => go(i + 1));
+    timer = setTimeout(() => go(1), DUR);
   }
 
   // попапы: ссылка с data-dialog открывает окно, без скрипта ведёт на форму в «Контактах»

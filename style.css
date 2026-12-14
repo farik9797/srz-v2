@@ -147,19 +147,23 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .hero__slides img.is-on { opacity: 1; }
 /* кадры 16:9: объект в центре кадра, поэтому сдвигаем картинку вправо от текста и растворяем её левый край */
 @media (min-width: 981px) { .hero__slides img.hero__wide { left: 25%; width: 75%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); } }
-.hero__slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy) 0%, var(--scrim) 30%, var(--scrim-0) 60%); }
+.hero__slides::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, var(--navy) 0%, var(--scrim) 30%, var(--scrim-0) 60%); }
 .hero::before { content: ""; position: absolute; left: -30px; top: 0; width: 70px; height: 110px; background: var(--orange); transform: skewX(-24deg); z-index: -1; }
 .hero, .hero__body { min-height: max(440px, calc(100vh - var(--top-h) - var(--head-h) - var(--dirs-h, 0px) + var(--dirs-lift))); min-height: max(440px, calc(100svh - var(--top-h) - var(--head-h) - var(--dirs-h, 0px) + var(--dirs-lift))); }
 .hero__body { display: flex; flex-direction: column; justify-content: center; gap: var(--sp-5); padding-top: var(--sp-8); padding-bottom: calc(var(--sp-6) + var(--dirs-lift)); }
 .hero h1 { max-width: 17ch; color: var(--on-dark); font-size: var(--fs-h1); line-height: 1.12; }
 .hero p { max-width: 40ch; color: var(--on-dark-2); font-size: var(--fs-md); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-1); }
-.hero__dots { display: flex; gap: var(--sp-1); margin-top: var(--sp-3); margin-left: calc(-1 * var(--sp-2)); }
-.hero__dots button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.hero__dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--on-dark-2); opacity: 0.6; transition: opacity var(--dur) var(--ease), background-color var(--dur) var(--ease); }
-.hero__dots button:hover::before { opacity: 1; }
-.hero__dots button[aria-current]::before { background: var(--orange); opacity: 1; }
+.hero__dots { display: flex; gap: var(--sp-1); margin-top: var(--sp-3); margin-left: -4px; }
+.hero__dots button { position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: var(--on-dark-2); font-size: 24px; cursor: pointer; transition: color var(--dur) var(--ease); }
+.hero__dots iconify-icon { display: block; }
+/* шестерёнка заполняется оранжевым снизу вверх за время слайда (--slide ставит скрипт) */
+.hero__dots button > span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--orange); clip-path: inset(100% 0 0 0); }
+.hero__dots button:hover, .hero__dots button[aria-current] { color: var(--on-dark); }
+.hero__dots button[aria-current] > span { animation: gear-fill var(--slide, 6s) linear both; }
 .hero__dots button:focus-visible { outline-color: var(--on-dark); outline-offset: -2px; border-radius: 50%; }
+@keyframes gear-fill { to { clip-path: inset(0 0 0 0); } }
+@keyframes gear-spin { to { transform: rotate(360deg); } }
 .hero__next { position: absolute; right: var(--sp-6); top: 50%; display: grid; place-items: center; width: var(--control); height: var(--control); padding: 0; border: 0; border-radius: 50%; background: var(--navy); color: var(--on-dark); font-size: 22px; transform: translateY(-50%); cursor: pointer; box-shadow: var(--shadow-hover); transition: background-color var(--dur) var(--ease); }
 .hero__next:hover { background: var(--blue); }
 .hero__next:focus-visible { outline-color: var(--on-dark); }
@@ -526,6 +530,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 /* Движение: у каждой анимации своя задача. Первый экран собирается по порядку, блоки проявляются при прокрутке,
    смена слайда с лёгким приближением. При «уменьшить движение» и в версии для слабовидящих всё стоит на месте. */
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes slide-drift { from { transform: scale(1.12) translateX(2%); } to { transform: scale(1.02) translateX(0); } }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   :root:not(.a11y) .hero__body > * { animation: rise 0.8s var(--ease-out) both; }
@@ -535,8 +540,12 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
   :root:not(.a11y) .dirs__list li { animation: rise 0.7s var(--ease-out) both; animation-delay: calc(0.3s + var(--n, 0) * 0.05s); }
   .dirs__list li:nth-child(2) { --n: 1; } .dirs__list li:nth-child(3) { --n: 2; } .dirs__list li:nth-child(4) { --n: 3; }
   .dirs__list li:nth-child(5) { --n: 4; } .dirs__list li:nth-child(6) { --n: 5; }
-  .hero__slides img { transform: scale(1.05); transition: opacity var(--dur-slow) var(--ease), transform 6s var(--ease-out); }
-  .hero__slides img.is-on { transform: none; }
+  /* смена слайда: новый кадр заходит косой шторкой справа (наклон как у оранжевого уголка), кадр медленно наезжает */
+  .hero__slides img { opacity: 1; clip-path: polygon(115% 0, 100% 0, 100% 100%, 100% 100%); }
+  .hero__slides img.is-on { z-index: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, -15% 100%); transition: clip-path 1.2s var(--ease-out); }
+  .hero__slides img.was-on { clip-path: polygon(0 0, 100% 0, 100% 100%, -15% 100%); }
+  .hero__slides img:is(.is-on, .was-on) { animation: slide-drift calc(var(--slide, 6s) + 1.5s) linear both; }
+  .hero__dots button[aria-current] iconify-icon { animation: gear-spin 4s linear infinite; }
   .news img { transition: transform 0.6s var(--ease-out); }
   .news:hover img { transform: scale(1.04); }
   /* проявление при прокрутке: класс .rv ставит скрипт, без скрипта всё видно сразу */
@@ -548,6 +557,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .hero__dots button[aria-current] > span { clip-path: none; }
 }
 section[id] { scroll-margin-top: calc(var(--head-h) + var(--sp-3)); }
 
