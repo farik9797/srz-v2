@@ -131,6 +131,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .menu a[aria-current="page"] { color: var(--orange-btn); font-weight: 600; }
 .menu a[aria-current="page"]::after { opacity: 1; }
 .menu a:focus-visible { outline-offset: -3px; }
+.menu__tools { display: none; }
 .burger { display: none; align-items: center; gap: var(--sp-2); min-height: var(--control); margin-left: auto; padding: 0 var(--sp-3); border: 1.5px solid var(--navy); border-radius: var(--r-sm); background: var(--white); color: var(--navy); font: 600 var(--fs-sm)/1 var(--font-body); cursor: pointer; }
 .burger iconify-icon { font-size: 20px; }
 
@@ -290,6 +291,10 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
   .menu ul { flex-direction: column; padding: var(--sp-1) 0; }
   .menu a { height: 48px; padding: 0 var(--sp-6); font-size: var(--fs-base); }
   .menu a::after { top: 8px; bottom: 8px; left: 0; right: auto; width: 3px; height: auto; border-radius: 0 3px 3px 0; }
+  .menu__tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); padding: var(--sp-3) var(--sp-6) var(--sp-5); border-top: 1px solid var(--line); }
+  .menu__tools .search { flex: 1 1 200px; width: auto; margin: 0; }
+  .menu__tools .lang a { justify-content: center; height: auto; min-height: 34px; padding: 0 var(--sp-3); font-size: var(--fs-xs); }
+  .menu__tools .lang a::after { content: none; }
   /* до 980 px вертикальные кадры: объект сверху, текст снизу; на планшете баннер ниже кадра, поэтому кадр приподнят */
   .hero__slides img { object-position: 50% 20%; }
   .hero__slides::after { background: linear-gradient(0deg, var(--navy) 25%, var(--scrim) 65%, var(--scrim-0)); }

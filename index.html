@@ -73,6 +73,14 @@
         <li><a href="#informaciya">Документы</a></li>
         <li><a href="#kontakty">Контакты</a></li>
       </ul>
+      <div class="menu__tools">
+        <form class="search" role="search" action="#" onsubmit="return false">
+          <label class="sr" for="q-menu">Поиск по сайту</label>
+          <input id="q-menu" type="search" placeholder="Поиск">
+          <button type="submit" aria-label="Найти"><iconify-icon icon="tabler:search" aria-hidden="true"></iconify-icon></button>
+        </form>
+        <div class="lang" role="group" aria-label="Язык сайта"><a href="#" aria-current="true">RU</a><a href="#" lang="en">EN</a><a href="#" lang="be">БЕЛ</a></div>
+      </div>
     </nav>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><iconify-icon icon="tabler:menu-2" aria-hidden="true"></iconify-icon><span>Меню</span></button>
   </div>
