@@ -287,8 +287,8 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
   .menu ul { flex-direction: column; padding: var(--sp-1) 0; }
   .menu a { height: 46px; padding: 0 var(--sp-6); font-size: var(--fs-base); }
   .menu__home { display: none; }
-  /* до 980 px вертикальные кадры: объект сверху, текст снизу */
-  .hero__slides img { object-position: 50% 0; }
+  /* до 980 px вертикальные кадры: объект сверху, текст снизу; на планшете баннер ниже кадра, поэтому кадр приподнят */
+  .hero__slides img { object-position: 50% 20%; }
   .hero__slides::after { background: linear-gradient(0deg, var(--navy) 25%, var(--scrim) 65%, var(--scrim-0)); }
   .hero__body { justify-content: flex-end; }
   .hero__next { top: auto; bottom: var(--sp-5); right: var(--sp-6); transform: none; }
@@ -320,6 +320,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
   .a11y-btn iconify-icon { font-size: 22px; }
   :root { --head-h: 72px; }
   /* на телефоне направления в 3 ряда не помещаются в окно вместе с баннером: баннер на весь экран, направления ниже */
+  .hero__slides img { object-position: 50% 0; }
   .hero, .hero__body { min-height: max(440px, calc(100vh - var(--head-h))); min-height: max(440px, calc(100svh - var(--head-h))); }
   .dirs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dirs__list li:nth-child(odd) { border-left: 0; }
