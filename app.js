@@ -78,8 +78,10 @@
     e.preventDefault();
     if (t.dataset.dialog === 'photo') {
       const img = t.querySelector('img');
-      dlg.querySelector('img').src = t.getAttribute('href');
-      dlg.querySelector('img').alt = img ? img.alt : '';
+      const fig = dlg.querySelector('figure');
+      const big = fig.querySelector('img') || fig.insertBefore(document.createElement('img'), fig.firstChild);
+      big.src = t.getAttribute('href');
+      big.alt = img ? img.alt : '';
       dlg.querySelector('figcaption').textContent = t.dataset.caption || '';
     } else {
       reset(dlg);

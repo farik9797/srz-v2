@@ -389,7 +389,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .form__note { color: var(--muted); font-size: var(--fs-xs); }
 
 /* Попапы */
-.dlg { width: min(560px, calc(100% - 2 * var(--sp-4))); max-height: calc(100dvh - 2 * var(--sp-4)); padding: var(--sp-7); border: 0; border-radius: var(--r); background: var(--white); color: var(--text); box-shadow: 0 24px 60px rgb(13 35 80 / 0.35); }
+.dlg { width: min(560px, calc(100% - 2 * var(--sp-4))); max-height: calc(100dvh - 2 * var(--sp-4)); padding: var(--sp-7); border: 0; border-radius: var(--r); background: var(--white); color: var(--text); box-shadow: var(--shadow-hover); }
 .dlg::backdrop { background: rgb(13 35 80 / 0.6); }
 .dlg h2 { padding-right: var(--sp-7); }
 .dlg .lead { margin: var(--sp-2) 0 var(--sp-5); font-size: var(--fs-sm); }
