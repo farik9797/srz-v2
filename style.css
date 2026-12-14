@@ -344,8 +344,8 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 
 /* Версия для слабовидящих (пост. СМ РБ №645 в ред. №797). Формат панели как на erekshe-analar.
    Режим: класс .a11y на <html>; data-fs 100–200 (множитель --k), data-scheme std|wb|yb|blue, data-img on|off. */
-.a11y-panel { display: none; }
-:root.a11y .a11y-panel { display: block; position: sticky; top: 0; z-index: 50; background: #0d2350; color: #fff; border-bottom: 3px solid #f5821f; box-shadow: 0 2px 10px rgb(0 0 0 / 0.25); font: 500 14px/1.2 Arial, sans-serif; letter-spacing: 0; word-spacing: 0; }
+.a11y-panel { display: none; background: #0d2350; color: #fff; }
+:root.a11y .a11y-panel { display: block; position: sticky; top: 0; z-index: 50; border-bottom: 3px solid #f5821f; box-shadow: 0 2px 10px rgb(0 0 0 / 0.25); font: 500 14px/1.2 Arial, sans-serif; letter-spacing: 0; word-spacing: 0; }
 :root.a11y .a11y-panel * { line-height: 1.2; }
 .a11y-panel__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-top: 10px; padding-bottom: 10px; }
 .a11y-panel__title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; white-space: nowrap; }
@@ -360,7 +360,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .a11y-fs { display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid #3a5490; border-radius: 8px; background: #091a3d; }
 .a11y-fs button { min-width: 40px; border: 0; background: transparent; }
 .a11y-fs small { font-size: 11px; }
-.a11y-fs output { min-width: 48px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.a11y-fs output { min-width: 48px; color: #fff; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
 .a11y-panel .sw { font-size: 13px; }
 .a11y-panel .sw--std { background: #fff; color: #0d2350; border-color: #fff; }
 .a11y-panel .sw--wb { background: #000; color: #fff; }
