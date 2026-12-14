@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Доска почёта | ОАО «Слонимский ремонтный завод»</title>
+<meta name="description" content="Доска почёта: раздел сайта ОАО «Слонимский ремонтный завод».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
+<script>(function(){var r=document.documentElement;r.classList.add('js');try{var o=JSON.parse(localStorage.getItem('srz-a11y-v3')||'null');if(o&&o.on){r.classList.add('a11y');r.dataset.fs=o.fs;r.dataset.scheme=o.scheme;r.dataset.img=o.img;r.style.setProperty('--k',o.fs/100)}}catch(e){}})()</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">К содержимому</a>
+
+<div class="a11y-panel" id="a11y-panel" role="region" aria-label="Настройки доступности">
+  <div class="wrap a11y-panel__row">
+    <p class="a11y-panel__title"><iconify-icon icon="tabler:eye" aria-hidden="true"></iconify-icon>Настройки доступности</p>
+    <div class="a11y-group" role="group" aria-labelledby="a11y-fs-l">
+      <span id="a11y-fs-l">Размер шрифта:</span>
+      <div class="a11y-fs">
+        <button type="button" data-fs="-1" aria-label="Уменьшить размер шрифта"><small>A</small>−</button>
+        <output data-fs-val aria-live="polite">100%</output>
+        <button type="button" data-fs="1" aria-label="Увеличить размер шрифта">A+</button>
+      </div>
+    </div>
+    <div class="a11y-group" role="group" aria-labelledby="a11y-sc-l">
+      <span id="a11y-sc-l">Цветовая схема:</span>
+      <button type="button" class="sw sw--std" data-scheme="std" title="Стандартная">АА</button>
+      <button type="button" class="sw sw--wb" data-scheme="wb" title="Контрастная: белым по чёрному">АА (Чёрный)</button>
+      <button type="button" class="sw sw--yb" data-scheme="yb" title="Жёлтым по чёрному">АА (Жёлтый)</button>
+      <button type="button" class="sw sw--blue" data-scheme="blue" title="Голубым по тёмно-синему">АА (Синий)</button>
+    </div>
+    <div class="a11y-group a11y-group--end">
+      <button type="button" class="a11y-img" data-img aria-pressed="false"><iconify-icon icon="tabler:photo-off" aria-hidden="true"></iconify-icon>Скрыть изображения</button>
+      <button type="button" class="a11y-close" data-a11y-off aria-label="Закрыть панель и вернуть обычную версию"><iconify-icon icon="tabler:x" aria-hidden="true"></iconify-icon></button>
+    </div>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="wrap topbar__row">
+    <nav class="lang" aria-label="Язык сайта"><a href="#" aria-current="true">RU</a><a href="#" lang="en">EN</a><a href="#" lang="be">БЕЛ</a></nav>
+    <a class="topbar__link" href="tel:+375156247943"><iconify-icon icon="tabler:phone" aria-hidden="true"></iconify-icon>+375 15 62 4 79 43</a>
+    <a class="topbar__link topbar__mail" href="mailto:slmrz@slmrz.by"><iconify-icon icon="tabler:mail" aria-hidden="true"></iconify-icon>slmrz@slmrz.by</a>
+    <form class="search" role="search" action="#" onsubmit="return false">
+      <label class="sr" for="q">Поиск по сайту</label>
+      <input id="q" type="search" placeholder="Поиск">
+      <button type="submit" aria-label="Найти"><iconify-icon icon="tabler:search" aria-hidden="true"></iconify-icon></button>
+    </form>
+    <button class="a11y-btn" type="button" data-a11y aria-pressed="false"><iconify-icon icon="tabler:eye" aria-hidden="true"></iconify-icon><span class="a11y-btn__txt">Версия для слабовидящих</span></button>
+    <a class="btn btn--line topbar__cta" href="kontakty.html#forma" data-dialog="call">Заказать звонок / обратную связь</a>
+  </div>
+</div>
+
+<header class="head">
+  <div class="wrap head__row">
+    <a class="brand" href="./" aria-label="ОАО «Слонимский ремонтный завод», главная">
+      <img src="img/logo.svg" alt="" width="52" height="49">
+      <span>ОАО «Слонимский<br>ремонтный завод»</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Основное меню">
+      <ul>
+        <li><a href="./">Главная</a></li>
+        <li><a href="o-predpriyatii.html">О предприятии</a></li>
+        <li><a href="raboty.html">Работы и услуги</a></li>
+        <li><a href="produkciya.html">Продукция</a></li>
+        <li><a href="vakansii.html">Вакансии</a></li>
+        <li><a href="novosti.html">Новости</a></li>
+        <li><a href="dokumenty.html" aria-current="page">Документы</a></li>
+        <li><a href="kontakty.html">Контакты</a></li>
+      </ul>
+      <div class="menu__tools">
+        <form class="search" role="search" action="#" onsubmit="return false">
+          <label class="sr" for="q-menu">Поиск по сайту</label>
+          <input id="q-menu" type="search" placeholder="Поиск">
+          <button type="submit" aria-label="Найти"><iconify-icon icon="tabler:search" aria-hidden="true"></iconify-icon></button>
+        </form>
+        <div class="lang" role="group" aria-label="Язык сайта"><a href="#" aria-current="true">RU</a><a href="#" lang="en">EN</a><a href="#" lang="be">БЕЛ</a></div>
+      </div>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><iconify-icon icon="tabler:menu-2" aria-hidden="true"></iconify-icon><span>Меню</span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead"><div class="wrap phead__body"><nav aria-label="Хлебные крошки"><ol class="crumbs"><li><a href="./">Главная</a></li><li><a href="informaciya.html">Информация</a></li><li><span aria-current="page">Доска почёта</span></li></ol></nav><h1>Доска почёта</h1></div></section>
+<section class="sec"><div class="wrap"><div class="empty"><iconify-icon icon="tabler:folder-open" aria-hidden="true"></iconify-icon><p>Раздел наполняется. Материалы опубликуем здесь, как только их передаст завод.</p></div></div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <a class="brand brand--foot" href="./"><img src="img/logo.svg" alt="" width="54" height="51"><span>ОАО «Слонимский<br>ремонтный завод»</span></a>
+    <nav class="foot__col" aria-labelledby="f-company"><b id="f-company">Компания</b><ul><li><a href="o-predpriyatii.html">О предприятии</a></li><li><a href="vakansii.html">Вакансии</a></li><li><a href="novosti.html">Новости</a></li><li><a href="kontakty.html">Контакты</a></li></ul></nav>
+    <nav class="foot__col" aria-labelledby="f-work"><b id="f-work">Работы и продукция</b><ul><li><a href="raboty.html">Работы и услуги</a></li><li><a href="dvigateli.html">Ремонт двигателей</a></li><li><a href="produkciya.html">Продукция</a></li></ul></nav>
+    <nav class="foot__col" aria-labelledby="f-info"><b id="f-info">Информация</b><ul><li><a href="informaciya.html">Все разделы</a></li><li><a href="dokumenty.html">Документы</a></li><li><a href="obrashcheniya.html">Обращения граждан</a></li><li><a href="korrupciya.html">Противодействие коррупции</a></li></ul></nav>
+    <div class="foot__col"><b>Контакты</b>
+      <ul class="foot__cont">
+        <li><iconify-icon icon="tabler:phone" aria-hidden="true"></iconify-icon><a href="tel:+375156247943">+375 15 62 4 79 43</a></li>
+        <li><iconify-icon icon="tabler:mail" aria-hidden="true"></iconify-icon><a href="mailto:slmrz@slmrz.by">slmrz@slmrz.by</a></li>
+        <li><iconify-icon icon="tabler:clock" aria-hidden="true"></iconify-icon><span>Пн-Пт 8:00-16:30</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__bottom">
+    <p>© ОАО «Слонимский ремонтный завод». Вышестоящая организация: ОАО «УКХ «ГродноОблсельхозтехника» (<a href="https://oblsht.by" rel="noopener">oblsht.by</a>). Телефон доверия по вопросам противодействия коррупции: <a href="tel:+375156247942">8 (01562) 4 79 42</a>.</p>
+    <ul class="social" aria-label="Мы в соцсетях">
+      <li><a href="#" aria-label="ВКонтакте"><iconify-icon icon="tabler:brand-vk" aria-hidden="true"></iconify-icon></a></li>
+      <li><a href="#" aria-label="Instagram"><iconify-icon icon="tabler:brand-instagram" aria-hidden="true"></iconify-icon></a></li>
+      <li><a href="#" aria-label="Facebook"><iconify-icon icon="tabler:brand-facebook" aria-hidden="true"></iconify-icon></a></li>
+    </ul>
+    <p class="foot__legal"><a href="#">Политика конфиденциальности</a><a href="kontakty.html#forma" data-dialog="call">Заказать обратную связь</a></p>
+  </div>
+</footer>
+
+<!-- dialogs -->
+<dialog class="dlg" id="dlg-call" aria-labelledby="dlg-call-t">
+  <button class="dlg__x" type="button" data-close aria-label="Закрыть"><iconify-icon icon="tabler:x" aria-hidden="true"></iconify-icon></button>
+  <h2 id="dlg-call-t">Заказать звонок</h2>
+  <p class="lead">Оставьте телефон: перезвоним и ответим на вопросы по ремонту, работам и продукции.</p>
+  <form class="form" action="#" method="post" enctype="multipart/form-data"><div class="field"><label for="c-name">Имя <span aria-hidden="true">*</span></label><input id="c-name" name="name" type="text" required aria-describedby="c-name-e" autocomplete="name"><small class="field__err" id="c-name-e">Заполните поле</small></div><div class="field"><label for="c-phone">Телефон <span aria-hidden="true">*</span></label><input id="c-phone" name="phone" type="tel" required aria-describedby="c-phone-e" autocomplete="tel" inputmode="tel" placeholder="+375"><small class="field__err" id="c-phone-e">Заполните поле</small></div><div class="field"><label for="c-text">Комментарий</label><textarea id="c-text" name="text" rows="4"></textarea></div><label class="check"><input type="checkbox" name="agree" required> <span>Согласен на обработку персональных данных по <a href="#">политике конфиденциальности</a></span></label><label class="hp" aria-hidden="true">Сайт <input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn--orange" type="submit">Жду звонка <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></button></form><div class="form__done" tabindex="-1" hidden><iconify-icon icon="tabler:circle-check" aria-hidden="true"></iconify-icon><p>Спасибо. Перезвоним в рабочее время: пн-пт 8:00-16:30.</p><p class="form__note">Это макет: на этом этапе форма никуда не отправляет.</p></div>
+</dialog>
+<dialog class="dlg" id="dlg-request" aria-labelledby="dlg-request-t">
+  <button class="dlg__x" type="button" data-close aria-label="Закрыть"><iconify-icon icon="tabler:x" aria-hidden="true"></iconify-icon></button>
+  <h2 id="dlg-request-t">Оставить заявку</h2>
+  <p class="lead">Опишите задачу и приложите фото или дефектную ведомость, если есть.</p>
+  <form class="form" action="#" method="post" enctype="multipart/form-data"><div class="field"><label for="r-subject">Что нужно</label><input id="r-subject" name="subject" type="text" value=""></div><div class="field"><label for="r-name">Имя <span aria-hidden="true">*</span></label><input id="r-name" name="name" type="text" required aria-describedby="r-name-e" autocomplete="name"><small class="field__err" id="r-name-e">Заполните поле</small></div><div class="field"><label for="r-phone">Телефон <span aria-hidden="true">*</span></label><input id="r-phone" name="phone" type="tel" required aria-describedby="r-phone-e" autocomplete="tel" inputmode="tel" placeholder="+375"><small class="field__err" id="r-phone-e">Заполните поле</small></div><div class="field"><label for="r-email">Электронная почта</label><input id="r-email" name="email" type="email" autocomplete="email"></div><div class="field"><label for="r-text">Что случилось или что нужно сделать</label><textarea id="r-text" name="text" rows="4"></textarea></div><div class="field"><label for="r-file">Файл <span class="field__hint">фото, дефектная ведомость, PDF или DOC</span></label><input id="r-file" name="file" type="file" accept="image/*,.pdf,.doc,.docx"></div><label class="check"><input type="checkbox" name="agree" required> <span>Согласен на обработку персональных данных по <a href="#">политике конфиденциальности</a></span></label><label class="hp" aria-hidden="true">Сайт <input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn--orange" type="submit">Отправить заявку <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></button></form><div class="form__done" tabindex="-1" hidden><iconify-icon icon="tabler:circle-check" aria-hidden="true"></iconify-icon><p>Спасибо, заявка у нас. Специалист свяжется с вами в рабочее время.</p><p class="form__note">Это макет: на этом этапе форма никуда не отправляет.</p></div>
+</dialog>
+<dialog class="dlg dlg--photo" id="dlg-photo" aria-label="Фото">
+  <button class="dlg__x" type="button" data-close aria-label="Закрыть"><iconify-icon icon="tabler:x" aria-hidden="true"></iconify-icon></button>
+  <figure><img src="" alt=""><figcaption></figcaption></figure>
+</dialog>
+<!-- /dialogs -->
+<script src="app.js"></script>
+</body>
+</html>
