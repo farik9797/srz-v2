@@ -41,40 +41,41 @@
   </div>
 </div>
 
+<div class="topbar">
+  <div class="wrap topbar__row">
+    <nav class="lang" aria-label="Язык сайта"><a href="#" aria-current="true">RU</a><a href="#" lang="en">EN</a><a href="#" lang="be">БЕЛ</a></nav>
+    <a class="topbar__link" href="tel:+375156247943"><iconify-icon icon="tabler:phone" aria-hidden="true"></iconify-icon>+375 15 62 4 79 43</a>
+    <a class="topbar__link topbar__mail" href="mailto:slmrz@slmrz.by"><iconify-icon icon="tabler:mail" aria-hidden="true"></iconify-icon>slmrz@slmrz.by</a>
+    <form class="search" role="search" action="#" onsubmit="return false">
+      <label class="sr" for="q">Поиск по сайту</label>
+      <input id="q" type="search" placeholder="Поиск">
+      <button type="submit" aria-label="Найти"><iconify-icon icon="tabler:search" aria-hidden="true"></iconify-icon></button>
+    </form>
+    <button class="a11y-btn" type="button" data-a11y aria-pressed="false"><iconify-icon icon="tabler:eye" aria-hidden="true"></iconify-icon><span class="a11y-btn__txt">Версия для слабовидящих</span></button>
+    <a class="btn btn--line topbar__cta" href="#kontakty">Заказать звонок / обратную связь</a>
+  </div>
+</div>
+
 <header class="head">
   <div class="wrap head__row">
     <a class="brand" href="./" aria-label="ОАО «Слонимский ремонтный завод», главная">
-      <img src="img/logo.svg" alt="" width="60" height="57">
+      <img src="img/logo.svg" alt="" width="52" height="49">
       <span>ОАО «Слонимский<br>ремонтный завод»</span>
     </a>
-    <p class="head__motto">Ремонт. Производство. Развитие.</p>
-    <div class="head__tools">
-      <div class="head__top">
-        <nav class="lang" aria-label="Язык сайта"><a href="#" aria-current="true">РУ</a><a href="#" lang="en">EN</a><a href="#" lang="be">БЕЛ</a></nav>
-        <button class="a11y-btn" type="button" data-a11y aria-pressed="false"><iconify-icon icon="tabler:eye" aria-hidden="true"></iconify-icon><span class="a11y-btn__txt">Версия для слабовидящих</span></button>
-      </div>
-      <form class="search" role="search" action="#" onsubmit="return false">
-        <label class="sr" for="q">Поиск по сайту</label>
-        <input id="q" type="search" placeholder="Поиск по сайту...">
-        <button type="submit" aria-label="Найти"><iconify-icon icon="tabler:search" aria-hidden="true"></iconify-icon></button>
-      </form>
-    </div>
+    <nav class="menu" id="menu" aria-label="Основное меню">
+      <ul>
+        <li><a href="./" aria-current="page">Главная</a></li>
+        <li><a href="#o-predpriyatii">О предприятии</a></li>
+        <li><a href="#napravleniya">Работы и услуги</a></li>
+        <li><a href="#produkciya">Продукция</a></li>
+        <li><a href="#">Вакансии</a></li>
+        <li><a href="#novosti">Новости</a></li>
+        <li><a href="#informaciya">Документы</a></li>
+        <li><a href="#kontakty">Контакты</a></li>
+      </ul>
+    </nav>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><iconify-icon icon="tabler:menu-2" aria-hidden="true"></iconify-icon><span>Меню</span></button>
   </div>
-  <nav class="menu" id="menu" aria-label="Основное меню">
-    <ul class="wrap">
-      <li class="menu__home"><a href="./" aria-label="На главную"><iconify-icon icon="tabler:home-filled" aria-hidden="true"></iconify-icon></a></li>
-      <li><a href="./" aria-current="page">Главная</a></li>
-      <li><a href="#o-predpriyatii">О предприятии <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon></a></li>
-      <li><a href="#napravleniya">Работы и услуги <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon></a></li>
-      <li><a href="#produkciya">Продукция <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon></a></li>
-      <li><a href="#">Вакансии</a></li>
-      <li><a href="#informaciya">Информация <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon></a></li>
-      <li><a href="#novosti">Новости</a></li>
-      <li><a href="#">Документы</a></li>
-      <li><a href="#kontakty">Контакты</a></li>
-    </ul>
-  </nav>
 </header>
 
 <main id="main">
@@ -118,6 +119,10 @@
       <div class="split__text">
         <h2>О предприятии</h2>
         <p>Основным видом деятельности открытого акционерного общества «Слонимский ремонтный завод» является ремонт двигателей, сельскохозяйственной техники, узлов и агрегатов.</p>
+        <dl class="stats">
+          <div><dt>история завода</dt><dd>с 1968 г.</dd></div>
+          <div><dt>гарантия на ремонт двигателей</dt><dd>12 мес.</dd></div>
+        </dl>
         <a class="btn btn--outline" href="#">Подробнее о заводе <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></a>
       </div>
     </div>
@@ -167,21 +172,14 @@
   </section>
 
   <section class="band" aria-labelledby="etapy">
-    <img class="band__pic" src="img/engine-parts.webp" alt="" width="1400" height="562" loading="lazy">
-    <div class="wrap band__row">
-      <div class="band__steps">
-        <h2 id="etapy">Этапы выполнения работ</h2>
-        <ol class="steps">
-          <li><span><iconify-icon icon="tabler:message-2" aria-hidden="true"></iconify-icon></span><b>1. Обращение</b> и получение запроса</li>
-          <li><span><iconify-icon icon="tabler:settings" aria-hidden="true"></iconify-icon></span><b>2. Согласование</b> и выполнение работ</li>
-          <li><span><iconify-icon icon="tabler:shield-check" aria-hidden="true"></iconify-icon></span><b>3. Контроль</b> качества</li>
-          <li><span><iconify-icon icon="tabler:check" aria-hidden="true"></iconify-icon></span><b>4. Завершение</b> и обратная связь</li>
-        </ol>
-      </div>
-      <div class="band__warranty">
-        <iconify-icon icon="tabler:shield-check" aria-hidden="true"></iconify-icon>
-        <p><b>Гарантия</b> на работы 12 месяцев</p>
-      </div>
+    <div class="wrap">
+      <h2 id="etapy">Этапы выполнения работ</h2>
+      <ol class="steps">
+        <li><span><iconify-icon icon="tabler:message-2" aria-hidden="true"></iconify-icon><i aria-hidden="true">1</i></span>Обращение и запрос</li>
+        <li><span><iconify-icon icon="tabler:settings" aria-hidden="true"></iconify-icon><i aria-hidden="true">2</i></span>Выполнение работ</li>
+        <li><span><iconify-icon icon="tabler:shield-check" aria-hidden="true"></iconify-icon><i aria-hidden="true">3</i></span>Контроль качества</li>
+        <li><span><iconify-icon icon="tabler:circle-check" aria-hidden="true"></iconify-icon><i aria-hidden="true">4</i></span>Завершение и обратная связь</li>
+      </ol>
     </div>
   </section>
 
@@ -195,9 +193,9 @@
         <a class="btn btn--outline" href="#">Узнать больше <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></a>
       </div>
       <div class="caps">
-        <img src="img/cnc-factory.webp" alt="Станки в цехе" width="2000" height="1158" loading="lazy">
-        <img src="img/welding.webp" alt="Сварочные работы" width="1400" height="1050" loading="lazy">
-        <img src="img/cutting.webp" alt="Резка металла" width="1400" height="496" loading="lazy">
+        <figure><img src="img/cnc-factory.webp" alt="" width="2000" height="1158" loading="lazy"><figcaption>Механообработка на станках</figcaption></figure>
+        <figure><img src="img/welding.webp" alt="" width="1400" height="1050" loading="lazy"><figcaption>Сварочные работы</figcaption></figure>
+        <figure><img src="img/cutting.webp" alt="" width="1400" height="496" loading="lazy"><figcaption>Резка металла</figcaption></figure>
       </div>
     </div>
   </section>
@@ -210,7 +208,7 @@
       </div>
       <a class="news" href="#">
         <img src="img/news-warehouse.webp" alt="" width="1000" height="352" loading="lazy">
-        <span class="news__text"><time datetime="2025-11-13">13.11.2025</time><b>Областной день охраны труда</b></span>
+        <span class="news__text"><time datetime="2025-11-13">13.11.2025</time><b>Областной день охраны труда</b><span class="more">Читать новость <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></span></span>
       </a>
     </div>
   </section>
@@ -246,24 +244,25 @@
 <footer class="foot">
   <div class="wrap foot__row">
     <a class="brand brand--foot" href="./"><img src="img/logo.svg" alt="" width="54" height="51"><span>ОАО «Слонимский<br>ремонтный завод»</span></a>
-    <nav class="foot__links" aria-label="Разделы сайта">
-      <ul><li><a href="./">Главная</a></li><li><a href="#o-predpriyatii">О предприятии</a></li><li><a href="#napravleniya">Работы и услуги</a></li></ul>
-      <ul><li><a href="#produkciya">Продукция</a></li><li><a href="#">Вакансии</a></li><li><a href="#informaciya">Информация</a></li></ul>
-      <ul><li><a href="#novosti">Новости</a></li><li><a href="#">Документы</a></li><li><a href="#kontakty">Контакты</a></li></ul>
-    </nav>
+    <nav class="foot__col" aria-labelledby="f-company"><b id="f-company">Компания</b><ul><li><a href="#o-predpriyatii">О предприятии</a></li><li><a href="#">Вакансии</a></li><li><a href="#novosti">Новости</a></li></ul></nav>
+    <nav class="foot__col" aria-labelledby="f-work"><b id="f-work">Работы и продукция</b><ul><li><a href="#napravleniya">Работы и услуги</a></li><li><a href="#remont">Ремонт двигателей</a></li><li><a href="#produkciya">Продукция</a></li></ul></nav>
+    <nav class="foot__col" aria-labelledby="f-info"><b id="f-info">Информация</b><ul><li><a href="#informaciya">Документы</a></li><li><a href="#">Обращения граждан</a></li><li><a href="#">Противодействие коррупции</a></li></ul></nav>
+    <div class="foot__col"><b>Контакты</b>
+      <ul class="foot__cont">
+        <li><iconify-icon icon="tabler:phone" aria-hidden="true"></iconify-icon><a href="tel:+375156247943">+375 15 62 4 79 43</a></li>
+        <li><iconify-icon icon="tabler:mail" aria-hidden="true"></iconify-icon><a href="mailto:slmrz@slmrz.by">slmrz@slmrz.by</a></li>
+        <li><iconify-icon icon="tabler:clock" aria-hidden="true"></iconify-icon><span>Пн-Пт 8:00-16:30</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__bottom">
+    <p>© ОАО «Слонимский ремонтный завод». Вышестоящая организация: ОАО «УКХ «ГродноОблсельхозтехника» (<a href="https://oblsht.by" rel="noopener">oblsht.by</a>). Телефон доверия по вопросам противодействия коррупции: <a href="tel:+375156247942">8 (01562) 4 79 42</a>.</p>
     <ul class="social" aria-label="Мы в соцсетях">
       <li><a href="#" aria-label="ВКонтакте"><iconify-icon icon="tabler:brand-vk" aria-hidden="true"></iconify-icon></a></li>
       <li><a href="#" aria-label="Instagram"><iconify-icon icon="tabler:brand-instagram" aria-hidden="true"></iconify-icon></a></li>
       <li><a href="#" aria-label="Facebook"><iconify-icon icon="tabler:brand-facebook" aria-hidden="true"></iconify-icon></a></li>
     </ul>
-    <div class="foot__hours">
-      <b>Режим работы:</b>
-      <p>Пн-Пт: 8:00-16:30<br>Обед: 12:00-12:30<br>Сб-Вс: выходной</p>
-    </div>
-  </div>
-  <div class="wrap foot__bottom">
-    <p>© ОАО «Слонимский ремонтный завод». Вышестоящая организация: ОАО «УКХ «ГродноОблсельхозтехника» (<a href="https://oblsht.by" rel="noopener">oblsht.by</a>). Телефон доверия по вопросам противодействия коррупции: <a href="tel:+375156247942">8 (01562) 4 79 42</a>.</p>
-    <p class="foot__legal"><a href="#">Политика конфиденциальности</a><a href="#">Карта сайта</a></p>
+    <p class="foot__legal"><a href="#">Политика конфиденциальности</a><a href="#kontakty">Заказать обратную связь</a></p>
   </div>
 </footer>
 
@@ -304,9 +303,10 @@
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('is-open')));
 
   // слайдер только по кнопкам, без автопрокрутки
-  // баннер + направления = высота окна: высота направлений зависит от ширины и шрифта
-  const dirs = document.getElementById('napravleniya');
-  if (dirs) new ResizeObserver(() => document.documentElement.style.setProperty('--dirs-h', dirs.offsetHeight + 'px')).observe(dirs);
+  // верхняя строка + шапка + баннер + направления = высота окна: высоты зависят от ширины и шрифта
+  const sized = { '--dirs-h': document.getElementById('napravleniya'), '--top-h': document.querySelector('.topbar'), '--head-h': document.querySelector('.head') };
+  const ro = new ResizeObserver(() => Object.entries(sized).forEach(([k, el]) => root.style.setProperty(k, el.offsetHeight + 'px')));
+  Object.values(sized).forEach(el => ro.observe(el));
   const slides = [...document.querySelectorAll('.hero__slides img')];
   const dots = [...document.querySelectorAll('.hero__dots button')];
   let i = 0;
