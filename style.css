@@ -355,7 +355,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .prose > p + p, .prose > ul + p { margin-top: var(--sp-3); }
 .prose h2 { margin: var(--sp-8) 0 var(--sp-4); font-size: var(--fs-h3); }
 .prose > ul:not(.pd) { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); padding-left: var(--sp-5); list-style: disc; }
-.prose a { color: var(--blue); text-underline-offset: 3px; }
+.prose a:not(.btn) { color: var(--blue); text-underline-offset: 3px; }
 .prose__date { color: var(--muted); }
 .todo { padding: 0 4px; background: var(--blue-soft); color: var(--navy); border-radius: var(--r-sm); }
 .pd { display: grid; gap: var(--sp-4); margin-top: var(--sp-5); }
@@ -370,6 +370,9 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .u { color: var(--blue); text-underline-offset: 3px; }
 .info--all { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; }
 .news--static { box-shadow: var(--shadow); }
+.news-list { display: grid; gap: var(--sp-5); }
+.news--text { grid-template-columns: minmax(0, 1fr); }
+.prose__actions { margin-top: var(--sp-6); }
 
 /* Формы */
 .formbox { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--sp-8); align-items: start; }
