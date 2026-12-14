@@ -308,7 +308,22 @@
   apply();
 
   const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
-  burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('is-open')));
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open);
+    burger.querySelector('iconify-icon').setAttribute('icon', open ? 'tabler:x' : 'tabler:menu-2');
+  });
+  menu.addEventListener('click', e => { if (e.target.closest('ul a')) burger.click(); });
+
+  // проявление блоков при прокрутке; соседи в одном ряду идут с шагом 70 мс
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.split__pic, .split__text, .wrap > h2, .sec__head, .adv li, .prod li, .repair, .steps li, .caps figure, .news, .info li, .contacts > *').forEach(el => {
+      const sib = [...el.parentElement.children].indexOf(el);
+      el.style.setProperty('--d', Math.min(sib, 5) * 0.07 + 's');
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
 
   // слайдер только по кнопкам, без автопрокрутки
   // верхняя строка + шапка + баннер + направления = высота окна: высоты зависят от ширины и шрифта
