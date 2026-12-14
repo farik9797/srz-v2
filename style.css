@@ -133,7 +133,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .menu__home iconify-icon { font-size: 22px; }
 
 /* Первый экран */
-/* первый экран: шапка + баннер = высота окна; --head-h — высота шапки с меню на этой ширине */
+/* первый экран: шапка + баннер + направления = высота окна (--dirs-h ставит скрипт); --head-h — высота шапки с меню на этой ширине */
 :root { --head-h: 136px; }
 .hero { position: relative; overflow: hidden; background: var(--navy); color: var(--on-dark); isolation: isolate; }
 .hero__slides { position: absolute; inset: 0; z-index: -2; }
@@ -141,7 +141,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .hero__slides img.is-on { opacity: 1; }
 .hero__slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy) 0%, var(--scrim) 30%, var(--scrim-0) 60%); }
 .hero::before { content: ""; position: absolute; left: -30px; top: 0; width: 70px; height: 110px; background: var(--orange); transform: skewX(-24deg); z-index: -1; }
-.hero, .hero__body { min-height: max(480px, calc(100vh - var(--head-h))); min-height: max(480px, calc(100svh - var(--head-h))); }
+.hero, .hero__body { min-height: max(440px, calc(100vh - var(--head-h) - var(--dirs-h, 0px))); min-height: max(440px, calc(100svh - var(--head-h) - var(--dirs-h, 0px))); }
 .hero__body { display: flex; flex-direction: column; justify-content: center; gap: var(--sp-5); padding-top: var(--sp-8); padding-bottom: var(--sp-6); }
 .hero h1 { max-width: 17ch; color: var(--on-dark); font-size: var(--fs-h1); line-height: 1.12; }
 .hero p { max-width: 40ch; color: var(--on-dark-2); font-size: var(--fs-md); }
@@ -312,7 +312,9 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
   .a11y-btn__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .a11y-btn iconify-icon { font-size: 22px; }
   :root { --head-h: 72px; }
-  .hero__slides img { object-position: var(--xm, 50%) 50%; }
+  .hero__slides img { object-position: 50% 0; }
+  /* на телефоне направления в 3 ряда не помещаются в окно вместе с баннером: баннер на весь экран, направления ниже */
+  .hero, .hero__body { min-height: max(440px, calc(100vh - var(--head-h))); min-height: max(440px, calc(100svh - var(--head-h))); }
   .hero__slides::after { background: linear-gradient(0deg, var(--navy) 25%, var(--scrim) 65%, var(--scrim-0)); }
   .hero__body { justify-content: flex-end; }
   .hero__next { top: auto; bottom: var(--sp-5); right: var(--sp-6); transform: none; }

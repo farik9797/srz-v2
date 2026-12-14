@@ -81,9 +81,9 @@
 
   <section class="hero" aria-label="Главный баннер">
     <div class="hero__slides">
-      <img class="is-on" src="img/hero-agri.webp" alt="Синий трактор с бороной в поле" width="3840" height="717" style="--x: 19%; --xm: 36%" fetchpriority="high">
-      <img src="img/hero-engine.webp" alt="Дизельный двигатель в ремонтном цехе" width="3840" height="707" style="--x: 53%; --xm: 60%" loading="lazy">
-      <img src="img/hero-metal.webp" alt="Лазерная резка металла в цехе" width="3840" height="714" style="--x: 73%; --xm: 74%" loading="lazy">
+      <picture><source media="(max-width: 720px)" srcset="img/hero-agri-m.webp" width="900" height="1600"><img class="is-on" src="img/hero-agri.webp" alt="Синий трактор с бороной в поле" width="3840" height="717" style="--x: 19%" fetchpriority="high"></picture>
+      <picture><source media="(max-width: 720px)" srcset="img/hero-engine-m.webp" width="900" height="1600"><img src="img/hero-engine.webp" alt="Дизельный двигатель в ремонтном цехе" width="3840" height="707" style="--x: 53%" loading="lazy"></picture>
+      <picture><source media="(max-width: 720px)" srcset="img/hero-metal-m.webp" width="900" height="1600"><img src="img/hero-metal.webp" alt="Лазерная резка металла в цехе" width="3840" height="714" style="--x: 73%" loading="lazy"></picture>
     </div>
     <div class="wrap hero__body">
       <h1>Приветствуем на ОАО «Слонимский ремонтный завод»</h1>
@@ -304,6 +304,9 @@
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('is-open')));
 
   // слайдер только по кнопкам, без автопрокрутки
+  // баннер + направления = высота окна: высота направлений зависит от ширины и шрифта
+  const dirs = document.getElementById('napravleniya');
+  if (dirs) new ResizeObserver(() => document.documentElement.style.setProperty('--dirs-h', dirs.offsetHeight + 'px')).observe(dirs);
   const slides = [...document.querySelectorAll('.hero__slides img')];
   const dots = [...document.querySelectorAll('.hero__dots button')];
   let i = 0;
