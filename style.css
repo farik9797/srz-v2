@@ -479,7 +479,9 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
   .hero__slides img { object-position: 50% 20%; }
   .hero__slides::after { background: linear-gradient(0deg, var(--navy) 25%, var(--scrim) 65%, var(--scrim-0)); }
   .hero__body { justify-content: flex-end; }
-  .hero__next { top: auto; bottom: calc(var(--sp-5) + var(--dirs-lift)); right: var(--sp-6); transform: none; }
+  /* на тёмно-синем низу кадра синяя кнопка сливается: здесь она оранжевая, как кнопка заявки */
+  .hero__next { top: auto; bottom: calc(var(--sp-5) + var(--dirs-lift)); right: var(--sp-6); transform: none; background: var(--orange-btn); }
+  .hero__next:hover { background: var(--orange-2); }
   .dirs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
   .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
   .repair { grid-template-columns: minmax(0, 1fr); }
