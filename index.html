@@ -11,22 +11,63 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('srz-a11y')==='1')document.documentElement.classList.add('a11y')}catch(e){}</script>
+<script>(function(){var r=document.documentElement;r.classList.add('js');try{var o=JSON.parse(localStorage.getItem('srz-a11y-v2')||'null');if(o&&o.on){r.classList.add('a11y');for(var k in o)if(k!=='on')r.dataset[k]=o[k]}}catch(e){}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
 
+<div class="a11y-panel" id="a11y-panel" role="region" aria-label="Настройки версии для слабовидящих">
+  <div class="wrap a11y-panel__row">
+    <div class="a11y-group" role="group" aria-label="Размер шрифта"><span>Шрифт</span>
+      <button type="button" data-set="fs" data-val="1" aria-label="Обычный размер шрифта">А</button>
+      <button type="button" data-set="fs" data-val="2" aria-label="Крупный шрифт" class="is-md">А</button>
+      <button type="button" data-set="fs" data-val="3" aria-label="Очень крупный шрифт" class="is-lg">А</button>
+    </div>
+    <div class="a11y-group" role="group" aria-label="Цветовая схема"><span>Цвет</span>
+      <button type="button" data-set="scheme" data-val="bw" class="sw sw--bw" aria-label="Чёрным по белому">Ц</button>
+      <button type="button" data-set="scheme" data-val="wb" class="sw sw--wb" aria-label="Белым по чёрному">Ц</button>
+      <button type="button" data-set="scheme" data-val="blue" class="sw sw--blue" aria-label="Тёмно-синим по голубому">Ц</button>
+      <button type="button" data-set="scheme" data-val="brown" class="sw sw--brown" aria-label="Коричневым по бежевому">Ц</button>
+      <button type="button" data-set="scheme" data-val="green" class="sw sw--green" aria-label="Зелёным по тёмно-коричневому">Ц</button>
+    </div>
+    <div class="a11y-group" role="group" aria-label="Изображения"><span>Изображения</span>
+      <button type="button" data-set="img" data-val="on">Вкл</button>
+      <button type="button" data-set="img" data-val="gray">Ч/б</button>
+      <button type="button" data-set="img" data-val="off">Выкл</button>
+    </div>
+    <div class="a11y-group" role="group" aria-label="Интервал между буквами"><span>Интервал</span>
+      <button type="button" data-set="ls" data-val="1" aria-label="Обычный интервал между буквами">1</button>
+      <button type="button" data-set="ls" data-val="2" aria-label="Увеличенный интервал между буквами">2</button>
+      <button type="button" data-set="ls" data-val="3" aria-label="Большой интервал между буквами">3</button>
+    </div>
+    <div class="a11y-group" role="group" aria-label="Межстрочный интервал"><span>Строки</span>
+      <button type="button" data-set="lh" data-val="1" aria-label="Обычный межстрочный интервал">1</button>
+      <button type="button" data-set="lh" data-val="2" aria-label="Увеличенный межстрочный интервал">1,5</button>
+      <button type="button" data-set="lh" data-val="3" aria-label="Двойной межстрочный интервал">2</button>
+    </div>
+    <div class="a11y-group" role="group" aria-label="Гарнитура"><span>Гарнитура</span>
+      <button type="button" data-set="font" data-val="sans">Без засечек</button>
+      <button type="button" data-set="font" data-val="serif">С засечками</button>
+    </div>
+    <div class="a11y-group a11y-group--end">
+      <button type="button" data-speak hidden><iconify-icon icon="tabler:volume" aria-hidden="true"></iconify-icon>Озвучить</button>
+      <button type="button" data-reset>Сбросить</button>
+      <button type="button" data-a11y-off><iconify-icon icon="tabler:eye-off" aria-hidden="true"></iconify-icon>Обычная версия</button>
+    </div>
+  </div>
+</div>
+
 <header class="head">
   <div class="wrap head__row">
     <a class="brand" href="./" aria-label="ОАО «Слонимский ремонтный завод», главная">
-      <img src="img/logo-mark.webp" alt="" width="60" height="57">
+      <img src="img/logo.svg" alt="" width="60" height="57">
       <span>ОАО «Слонимский<br>ремонтный завод»</span>
     </a>
     <p class="head__motto">Ремонт. Производство. Развитие.</p>
     <div class="head__tools">
       <div class="head__top">
         <nav class="lang" aria-label="Язык сайта"><a href="#" aria-current="true">РУ</a><a href="#" lang="en">EN</a><a href="#" lang="be">БЕЛ</a></nav>
-        <button class="a11y-btn" type="button" data-a11y aria-pressed="false"><iconify-icon icon="tabler:eye" aria-hidden="true"></iconify-icon>Версия для слабовидящих</button>
+        <button class="a11y-btn" type="button" data-a11y aria-pressed="false"><iconify-icon icon="tabler:eye" aria-hidden="true"></iconify-icon><span class="a11y-btn__txt">Версия для слабовидящих</span></button>
       </div>
       <form class="search" role="search" action="#" onsubmit="return false">
         <label class="sr" for="q">Поиск по сайту</label>
@@ -57,9 +98,9 @@
   <section class="hero" aria-label="Главный баннер">
     <div class="hero__slides">
       <img class="is-on" src="img/hero-tractor.webp" alt="Трактор в цехе завода" width="1800" height="1669">
-      <img src="img/slide-tractor-field.webp" alt="Трактор в поле" width="1400" height="677" loading="lazy">
-      <img src="img/slide-combine.webp" alt="Комбайн на уборке" width="1400" height="574" loading="lazy">
-      <img src="img/cnc-factory.webp" alt="Станки в производственном цехе" width="1400" height="811" loading="lazy">
+      <img src="img/slide-tractor-field.webp" alt="Трактор в поле" width="2000" height="968" loading="lazy">
+      <img src="img/slide-combine.webp" alt="Комбайн на уборке" width="2000" height="820" loading="lazy">
+      <img src="img/cnc-factory.webp" alt="Станки в производственном цехе" width="2000" height="1158" loading="lazy">
     </div>
     <div class="wrap hero__body">
       <h1>Приветствуем на ОАО «Слонимский ремонтный завод»</h1>
@@ -90,53 +131,64 @@
   </section>
 
   <section class="sec" id="o-predpriyatii">
-    <div class="wrap about">
-      <img class="about__pic" src="img/factory.webp" alt="Здание завода" width="900" height="404" loading="lazy">
-      <div class="about__text">
+    <div class="wrap split">
+      <img class="split__pic" src="img/plant.webp" alt="Административное здание завода в Слониме" width="1800" height="1125" loading="lazy">
+      <div class="split__text">
         <h2>О предприятии</h2>
         <p>Основным видом деятельности открытого акционерного общества «Слонимский ремонтный завод» является ремонт двигателей, сельскохозяйственной техники, узлов и агрегатов.</p>
         <a class="btn btn--outline" href="#">Подробнее о заводе <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></a>
       </div>
-      <div class="adv">
-        <iconify-icon class="adv__gear" icon="tabler:settings" aria-hidden="true"></iconify-icon>
-        <h2 class="title-sm">Наши преимущества</h2>
-        <ul class="checks">
-          <li>Работаем с 1968 года</li>
-          <li>Высокая квалификация специалистов</li>
-          <li>Контроль качества</li>
-          <li>Гарантия 12 месяцев</li>
-          <li>Собственная сервисная служба</li>
-        </ul>
-      </div>
     </div>
   </section>
 
-  <section class="sec sec--tight" id="produkciya">
-    <div class="wrap prod">
-      <div class="prod__intro">
-        <h2>Наша продукция</h2>
-        <p class="lead">Качественная продукция для сельского хозяйства и промышленности</p>
+  <section class="sec sec--soft" aria-labelledby="adv-title">
+    <div class="wrap">
+      <h2 id="adv-title">Наши преимущества</h2>
+      <ul class="adv">
+        <li><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Работаем с 1968 года</li>
+        <li><iconify-icon icon="tabler:user-check" aria-hidden="true"></iconify-icon>Высокая квалификация специалистов</li>
+        <li><iconify-icon icon="tabler:shield-check" aria-hidden="true"></iconify-icon>Контроль качества</li>
+        <li><iconify-icon icon="tabler:certificate" aria-hidden="true"></iconify-icon>Гарантия 12 месяцев</li>
+        <li><iconify-icon icon="tabler:tool" aria-hidden="true"></iconify-icon>Собственная сервисная служба</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="produkciya" aria-labelledby="prod-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <div>
+          <h2 id="prod-title">Наша продукция</h2>
+          <p class="lead">Качественная продукция для сельского хозяйства и промышленности</p>
+        </div>
         <a class="btn btn--orange" href="#">Весь каталог <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></a>
       </div>
-      <ul class="prod__list">
-        <li><a href="#"><img src="img/prod-rrn1.webp" alt="" width="700" height="467" loading="lazy"><span>Размотчик рулонов РРН-1 «МАЛЮТКА»</span></a></li>
-        <li><a href="#"><img src="img/prod-zagruzchik.webp" alt="" width="700" height="700" loading="lazy"><span>Загрузчик сухих кормов</span></a></li>
-        <li><a href="#"><img src="img/prod-platforma.webp" alt="" width="700" height="700" loading="lazy"><span>Мобильная платформа для погрузчика</span></a></li>
+      <ul class="prod">
+        <li><a href="#"><img src="img/prod-rrn1.webp" alt="" width="1000" height="667" loading="lazy"><span>Размотчик рулонов РРН-1 «МАЛЮТКА»</span></a></li>
+        <li><a href="#"><img src="img/prod-zagruzchik.webp" alt="" width="512" height="512" loading="lazy"><span>Загрузчик сухих кормов</span></a></li>
+        <li><a href="#"><img src="img/prod-platforma.webp" alt="" width="1024" height="1024" loading="lazy"><span>Мобильная платформа для погрузчика</span></a></li>
       </ul>
-      <div class="repair" id="remont">
-        <img src="img/engine.webp" alt="" width="1200" height="711" loading="lazy">
-        <h2>Ремонт импортных и отечественных двигателей любой сложности</h2>
-        <p>Д-260, Д-245, Д-243, ЯМЗ-236/238/240, DEUTZ 1013/2013, DETROIT DTA 530E</p>
-        <a class="btn btn--orange" href="#">Узнать больше <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></a>
+    </div>
+  </section>
+
+  <section class="sec sec--flush" id="remont" aria-labelledby="remont-title">
+    <div class="wrap">
+      <div class="repair">
+        <div class="repair__text">
+          <h2 id="remont-title">Ремонт импортных и отечественных двигателей любой сложности</h2>
+          <p>Д-260, Д-245, Д-243, ЯМЗ-236/238/240, DEUTZ 1013/2013, DETROIT DTA 530E</p>
+          <a class="btn btn--orange" href="#">Узнать больше <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></a>
+        </div>
+        <img class="repair__pic" src="img/engine.webp" alt="" width="1800" height="1067" loading="lazy">
       </div>
     </div>
   </section>
 
   <section class="band" aria-labelledby="etapy">
-    <img class="band__pic" src="img/engine.webp" alt="" width="1200" height="711" loading="lazy">
+    <img class="band__pic" src="img/engine-parts.webp" alt="" width="1400" height="562" loading="lazy">
     <div class="wrap band__row">
       <div class="band__steps">
-        <h2 class="title-sm" id="etapy">Этапы выполнения работ</h2>
+        <h2 id="etapy">Этапы выполнения работ</h2>
         <ol class="steps">
           <li><span><iconify-icon icon="tabler:message-2" aria-hidden="true"></iconify-icon></span><b>1. Обращение</b> и получение запроса</li>
           <li><span><iconify-icon icon="tabler:settings" aria-hidden="true"></iconify-icon></span><b>2. Согласование</b> и выполнение работ</li>
@@ -151,55 +203,67 @@
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap caps">
-      <div class="caps__intro">
-        <h2>Производственные возможности</h2>
-        <p class="lead">Цеха, станки, сварочные посты и опытный персонал</p>
+  <section class="sec" aria-labelledby="caps-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <div>
+          <h2 id="caps-title">Производственные возможности</h2>
+          <p class="lead">Цеха, станки, сварочные посты и опытный персонал</p>
+        </div>
         <a class="btn btn--outline" href="#">Узнать больше <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></a>
       </div>
-      <img src="img/cnc-factory.webp" alt="Станки в цехе" width="1400" height="811" loading="lazy">
-      <img src="img/welding.webp" alt="Сварочные работы" width="1200" height="538" loading="lazy">
-      <img src="img/news-cutting.webp" alt="Резка металла" width="700" height="248" loading="lazy">
+      <div class="caps">
+        <img src="img/cnc-factory.webp" alt="Станки в цехе" width="2000" height="1158" loading="lazy">
+        <img src="img/welding.webp" alt="Сварочные работы" width="1400" height="1050" loading="lazy">
+        <img src="img/cutting.webp" alt="Резка металла" width="1400" height="496" loading="lazy">
+      </div>
     </div>
   </section>
 
-  <section class="sec sec--last">
-    <div class="wrap trio">
-      <div class="box" id="novosti">
-        <div class="box__head"><h2 class="title-sm">Новости</h2><a class="more" href="#">Все новости <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></a></div>
-        <a class="news" href="#">
-          <img src="img/news-warehouse.webp" alt="" width="700" height="246" loading="lazy">
-          <span><time datetime="2025-11-13">13.11.2025</time>Областной день охраны труда</span>
-        </a>
+  <section class="sec sec--soft" id="novosti" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="news-title">Новости</h2>
+        <a class="more" href="#">Все новости <iconify-icon icon="tabler:arrow-right" aria-hidden="true"></iconify-icon></a>
       </div>
-      <div class="box" id="informaciya">
-        <h2 class="title-sm">Полезная информация</h2>
-        <ul class="info">
-          <li><a href="#"><iconify-icon icon="tabler:file-text" aria-hidden="true"></iconify-icon>Документы</a></li>
-          <li><a href="#"><iconify-icon icon="tabler:file-analytics" aria-hidden="true"></iconify-icon>Отчеты</a></li>
-          <li><a href="#"><iconify-icon icon="tabler:message-circle-check" aria-hidden="true"></iconify-icon>Обращения граждан</a></li>
-          <li><a href="#"><iconify-icon icon="tabler:mail" aria-hidden="true"></iconify-icon>Противодействие коррупции</a></li>
+      <a class="news" href="#">
+        <img src="img/news-warehouse.webp" alt="" width="1000" height="352" loading="lazy">
+        <span class="news__text"><time datetime="2025-11-13">13.11.2025</time><b>Областной день охраны труда</b></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="informaciya" aria-labelledby="info-title">
+    <div class="wrap">
+      <h2 id="info-title">Полезная информация</h2>
+      <ul class="info">
+        <li><a href="#"><iconify-icon icon="tabler:file-text" aria-hidden="true"></iconify-icon>Документы</a></li>
+        <li><a href="#"><iconify-icon icon="tabler:file-analytics" aria-hidden="true"></iconify-icon>Отчеты</a></li>
+        <li><a href="#"><iconify-icon icon="tabler:message-circle-check" aria-hidden="true"></iconify-icon>Обращения граждан</a></li>
+        <li><a href="#"><iconify-icon icon="tabler:mail" aria-hidden="true"></iconify-icon>Противодействие коррупции</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--soft sec--last" id="kontakty" aria-labelledby="cont-title">
+    <div class="wrap contacts">
+      <div>
+        <h2 id="cont-title">Контакты</h2>
+        <ul class="cont">
+          <li><iconify-icon icon="tabler:map-pin" aria-hidden="true"></iconify-icon><span>231800, Республика Беларусь, г.&nbsp;Слоним, ул.&nbsp;Брестская,&nbsp;48</span></li>
+          <li><iconify-icon icon="tabler:phone" aria-hidden="true"></iconify-icon><span><a href="tel:+375156247943">+375 15 62 4 79 43</a> <small>отдел маркетинга и сбыта</small><a href="tel:+375445511440">+375 44 551 14 40</a> <small>коммерческие вопросы</small></span></li>
+          <li><iconify-icon icon="tabler:mail" aria-hidden="true"></iconify-icon><a class="u" href="mailto:slmrz@slmrz.by">slmrz@slmrz.by</a></li>
+          <li><iconify-icon icon="tabler:clock" aria-hidden="true"></iconify-icon><span>Пн-Пт: 8:00-16:30, обед 12:00-12:30<br>Сб-Вс: выходной</span></li>
         </ul>
       </div>
-      <div class="box box--contacts" id="kontakty">
-        <div>
-          <h2 class="title-sm">Контакты</h2>
-          <ul class="cont">
-            <li><iconify-icon icon="tabler:map-pin" aria-hidden="true"></iconify-icon><span>231800, Республика Беларусь, г.&nbsp;Слоним, ул.&nbsp;Брестская,&nbsp;48</span></li>
-            <li><iconify-icon icon="tabler:phone" aria-hidden="true"></iconify-icon><span><a href="tel:+375156247943">+375 15 62 4 79 43</a><a href="tel:+375445511440">+375 44 551 14 40</a></span></li>
-            <li><iconify-icon icon="tabler:mail" aria-hidden="true"></iconify-icon><a class="u" href="mailto:slmrz@slmrz.by">slmrz@slmrz.by</a></li>
-          </ul>
-        </div>
-        <div class="map"><iframe title="Завод на карте: Слоним, Брестская, 48" src="https://yandex.ru/map-widget/v1/?text=%D0%A1%D0%BB%D0%BE%D0%BD%D0%B8%D0%BC%2C%20%D0%91%D1%80%D0%B5%D1%81%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2048&amp;z=15" loading="lazy"></iframe></div>
-      </div>
+      <div class="map"><iframe title="Завод на карте: Слоним, Брестская, 48" src="https://yandex.ru/map-widget/v1/?text=%D0%A1%D0%BB%D0%BE%D0%BD%D0%B8%D0%BC%2C%20%D0%91%D1%80%D0%B5%D1%81%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2048&amp;z=15" loading="lazy"></iframe></div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot__row">
-    <a class="brand brand--foot" href="./"><img src="img/logo-mark.webp" alt="" width="54" height="51"><span>ОАО «Слонимский<br>ремонтный завод»</span></a>
+    <a class="brand brand--foot" href="./"><img src="img/logo.svg" alt="" width="54" height="51"><span>ОАО «Слонимский<br>ремонтный завод»</span></a>
     <nav class="foot__links" aria-label="Разделы сайта">
       <ul><li><a href="./">Главная</a></li><li><a href="#o-predpriyatii">О предприятии</a></li><li><a href="#napravleniya">Работы и услуги</a></li></ul>
       <ul><li><a href="#produkciya">Продукция</a></li><li><a href="#">Вакансии</a></li><li><a href="#informaciya">Информация</a></li></ul>
@@ -224,13 +288,39 @@
 <script>
 (() => {
   const root = document.documentElement;
-  const a11y = document.querySelector('[data-a11y]');
-  const sync = () => a11y.setAttribute('aria-pressed', root.classList.contains('a11y'));
-  sync();
-  a11y.addEventListener('click', () => {
-    root.classList.toggle('a11y'); sync();
-    try { localStorage.setItem('srz-a11y', root.classList.contains('a11y') ? '1' : '0'); } catch (e) {}
+  // версия для слабовидящих: пост. СМ РБ №645 (ред. №797 от 23.10.2017); настройки хранятся между страницами
+  const KEY = 'srz-a11y-v2', DEF = { fs: '1', scheme: 'bw', img: 'on', ls: '1', lh: '1', font: 'sans' };
+  const btnOn = document.querySelector('[data-a11y]');
+  const save = () => {
+    const o = { on: root.classList.contains('a11y') };
+    for (const k in DEF) o[k] = root.dataset[k];
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  };
+  const sync = () => {
+    btnOn.setAttribute('aria-pressed', root.classList.contains('a11y'));
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', root.dataset[b.dataset.set] === b.dataset.val));
+  };
+  const setAll = (o) => { for (const k in DEF) root.dataset[k] = o[k] || DEF[k]; };
+  if (root.classList.contains('a11y')) setAll(root.dataset);
+  btnOn.addEventListener('click', () => {
+    const on = root.classList.toggle('a11y');
+    if (on) { setAll(root.dataset); document.getElementById('a11y-panel').querySelector('button').focus(); }
+    save(); sync();
   });
+  document.querySelector('[data-a11y-off]').addEventListener('click', () => { root.classList.remove('a11y'); save(); sync(); btnOn.focus(); });
+  document.querySelector('[data-reset]').addEventListener('click', () => { setAll({}); save(); sync(); });
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { root.dataset[b.dataset.set] = b.dataset.val; save(); sync(); }));
+  const speak = document.querySelector('[data-speak]');
+  if ('speechSynthesis' in window) {
+    speak.hidden = false;
+    // выделенный текст, а без выделения вся страница; повторное нажатие останавливает
+    speak.addEventListener('click', () => {
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+      const t = String(getSelection()).trim() || document.querySelector('main').innerText;
+      const u = new SpeechSynthesisUtterance(t); u.lang = 'ru-RU'; speechSynthesis.speak(u);
+    });
+  }
+  sync();
 
   const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('is-open')));
