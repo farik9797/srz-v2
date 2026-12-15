@@ -349,7 +349,7 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .prose > p, .prose li { font-size: var(--fs-md); line-height: 1.65; }
 .prose > p + p, .prose > ul + p { margin-top: var(--sp-3); }
 .prose h2 { margin: var(--sp-8) 0 var(--sp-4); font-size: var(--fs-h3); }
-.prose > ul:not(.pd) { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); padding-left: var(--sp-5); list-style: disc; }
+.prose > ul:not(.pd):not(.files) { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); padding-left: var(--sp-5); list-style: disc; }
 .prose a:not(.btn) { color: var(--blue); text-underline-offset: 3px; }
 .prose__date { color: var(--muted); }
 .todo { padding: 0 4px; background: var(--blue-soft); color: var(--navy); border-radius: var(--r-sm); }
@@ -368,6 +368,27 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .news-list { display: grid; gap: var(--sp-5); }
 .news--text { grid-template-columns: minmax(0, 1fr); }
 .prose__actions { margin-top: var(--sp-6); }
+.prose > h2:first-child, .prose > .note:first-child { margin-top: 0; }
+.prose > .table, .prose > .files, .prose > details { margin-top: var(--sp-4); }
+.prose > .table + p { margin-top: var(--sp-4); }
+/* таблицы в разделах «Информации»: на узком экране листаются вбок внутри рамки */
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); }
+.table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: var(--fs-sm); line-height: 1.5; }
+.table th, .table td { padding: var(--sp-3) var(--sp-4); text-align: left; vertical-align: top; }
+.table th { background: var(--bg-soft); color: var(--navy); font-weight: 700; }
+.table tr + tr td { border-top: 1px solid var(--line); }
+.table td a { color: var(--blue); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.files { display: grid; gap: var(--sp-2); }
+.files a { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r); color: var(--navy); font-weight: 600; text-decoration: none; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.files a:hover { border-color: var(--blue); background: var(--blue-soft); }
+.files iconify-icon { flex: none; font-size: 24px; color: var(--blue); }
+.files span { flex: 1; }
+.files small { flex: none; color: var(--muted); font-weight: 400; }
+.more-box summary { cursor: pointer; color: var(--blue); font-weight: 700; }
+.more-box summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.more-box[open] summary { margin-bottom: var(--sp-4); }
+.detail__pic--contain { background: var(--white); }
+.detail__pic--contain img { object-fit: contain; padding: var(--sp-6); }
 
 /* Формы */
 .formbox { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--sp-8); align-items: start; }
