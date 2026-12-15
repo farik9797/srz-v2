@@ -154,17 +154,6 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .hero h1 { max-width: 17ch; color: var(--on-dark); font-size: var(--fs-h1); line-height: 1.12; }
 .hero p { max-width: 40ch; color: var(--on-dark-2); font-size: var(--fs-md); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-1); }
-.hero__dots { display: flex; gap: var(--sp-1); margin-top: var(--sp-3); margin-left: -6px; }
-.hero__dots button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--on-dark-2); font-size: 34px; cursor: pointer; transition: color var(--dur) var(--ease); }
-.hero__dots iconify-icon { display: block; }
-/* шестерёнка заполняется оранжевым снизу вверх за время слайда (--slide ставит скрипт) */
-.hero__dots button > span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--orange); clip-path: inset(100% 0 0 0); }
-.hero__dots button:hover { color: var(--on-dark); }
-.hero__dots button[aria-current] { color: var(--orange); }
-.hero__dots button[aria-current] > span { animation: gear-fill var(--slide, 6s) linear both; }
-.hero__dots button:focus-visible { outline-color: var(--on-dark); outline-offset: -2px; border-radius: 50%; }
-@keyframes gear-fill { to { clip-path: inset(0 0 0 0); } }
-@keyframes gear-spin { to { transform: rotate(360deg); } }
 .hero__next { position: absolute; right: var(--sp-6); top: 50%; display: grid; place-items: center; width: var(--control); height: var(--control); padding: 0; border: 0; border-radius: 50%; background: var(--navy); color: var(--on-dark); font-size: 22px; transform: translateY(-50%); cursor: pointer; box-shadow: var(--shadow-hover); transition: background-color var(--dur) var(--ease); }
 .hero__next:hover { background: var(--blue); }
 .hero__next:focus-visible { outline-color: var(--on-dark); }
@@ -539,15 +528,14 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 @keyframes slide-drift { from { transform: scale(1.12) translateX(2%); } to { transform: scale(1.02) translateX(0); } }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  /* первый экран собирается по очереди: полоса, заголовок, текст, кнопки, шестерёнки, стрелка, карточки */
+  /* первый экран собирается по очереди: полоса, заголовок, текст, кнопки, стрелка, карточки */
   :root:not(.a11y) .hero::before { animation: strip-in 0.7s var(--ease-out) both; }
-  :root:not(.a11y) :is(.hero__body h1, .hero__body > p, .hero__body .actions > *, .hero__dots) { animation: hero-in 0.9s var(--ease-out) both; }
+  :root:not(.a11y) :is(.hero__body h1, .hero__body > p, .hero__body .actions > *) { animation: hero-in 0.9s var(--ease-out) both; }
   :root:not(.a11y) .hero__body h1 { animation-delay: 0.15s; }
   :root:not(.a11y) .hero__body > p { animation-delay: 0.35s; }
   :root:not(.a11y) .hero__body .actions > :first-child { animation-delay: 0.55s; }
   :root:not(.a11y) .hero__body .actions > :nth-child(2) { animation-delay: 0.67s; }
-  :root:not(.a11y) .hero__dots { animation-delay: 0.8s; }
-  :root:not(.a11y) .hero__next { animation: fade-in 0.6s var(--ease-out) 0.9s both; }
+  :root:not(.a11y) .hero__next { animation: fade-in 0.6s var(--ease-out) 0.8s both; }
   :root:not(.a11y) .dirs__list li { animation: rise 0.7s var(--ease-out) both; animation-delay: calc(0.95s + var(--n, 0) * 0.07s); }
   .dirs__list li:nth-child(2) { --n: 1; } .dirs__list li:nth-child(3) { --n: 2; } .dirs__list li:nth-child(4) { --n: 3; }
   .dirs__list li:nth-child(5) { --n: 4; } .dirs__list li:nth-child(6) { --n: 5; }
@@ -556,7 +544,6 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
   .hero__slides img.is-on { z-index: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, -15% 100%); transition: clip-path 1.2s var(--ease-out); }
   .hero__slides img.was-on { clip-path: polygon(0 0, 100% 0, 100% 100%, -15% 100%); }
   .hero__slides img:is(.is-on, .was-on) { animation: slide-drift calc(var(--slide, 6s) + 1.5s) linear both; }
-  .hero__dots button[aria-current] iconify-icon { animation: gear-spin 4s linear infinite; }
   .news img { transition: transform 0.6s var(--ease-out); }
   .news:hover img { transform: scale(1.04); }
   /* проявление при прокрутке: класс .rv ставит скрипт, без скрипта всё видно сразу */
@@ -568,7 +555,6 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .hero__dots button[aria-current] > span { clip-path: none; }
 }
 section[id] { scroll-margin-top: calc(var(--head-h) + var(--sp-3)); }
 
@@ -641,7 +627,7 @@ section[id] { scroll-margin-top: calc(var(--head-h) + var(--sp-3)); }
 :root.a11y:not([data-scheme="std"]) :is(.menu, .foot, .hero) :focus-visible { outline-color: var(--fg); }
 :root.a11y:not([data-scheme="std"]) .btn { background: var(--bgc); color: var(--fg); border: 2px solid var(--fg); }
 :root.a11y:not([data-scheme="std"]) .btn:hover { background: var(--fg); color: var(--bgc); }
-:root.a11y:not([data-scheme="std"]) :is(.hero__slides, .repair__pic, .hero__next, .hero__dots) { display: none; }
+:root.a11y:not([data-scheme="std"]) :is(.hero__slides, .repair__pic, .hero__next) { display: none; }
 :root.a11y:not([data-scheme="std"]) .hero::before { display: none; }
 :root.a11y:not([data-scheme="std"]) :is(.hero, .hero__body) { min-height: 0; }
 :root.a11y:not([data-scheme="std"]) .hero__body { padding-top: var(--sp-7); padding-bottom: var(--sp-7); }

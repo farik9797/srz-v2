@@ -53,9 +53,8 @@
   const ro = new ResizeObserver(() => Object.entries(sized).forEach(([k, el]) => el && root.style.setProperty(k, el.offsetHeight + 'px')));
   Object.values(sized).forEach(el => el && ro.observe(el));
 
-  // слайдер листается сам без остановки; время слайда одно для таймера и заполнения шестерёнки
+  // слайдер листается сам без остановки; время слайда одно для таймера и наезда кадра
   const slides = [...document.querySelectorAll('.hero__slides img')];
-  const dots = [...document.querySelectorAll('.hero__dots button')];
   if (slides.length > 1) {
     const DUR = 6000;
     document.querySelector('.hero').style.setProperty('--slide', DUR + 'ms');
@@ -64,12 +63,11 @@
       n = (n + slides.length) % slides.length;
       if (n === i) return;
       slides.forEach(s => s.classList.remove('was-on'));
-      slides[i].classList.replace('is-on', 'was-on'); dots[i].removeAttribute('aria-current');
+      slides[i].classList.replace('is-on', 'was-on');
       i = n;
-      slides[i].classList.add('is-on'); dots[i].setAttribute('aria-current', 'true');
+      slides[i].classList.add('is-on');
       clearTimeout(timer); timer = setTimeout(() => go(i + 1), DUR);
     };
-    dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
     document.querySelector('.hero__next').addEventListener('click', () => go(i + 1));
     timer = setTimeout(() => go(1), DUR);
   }
