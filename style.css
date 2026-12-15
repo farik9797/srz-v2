@@ -352,7 +352,6 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .prose > ul:not(.pd):not(.files) { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); padding-left: var(--sp-5); list-style: disc; }
 .prose a:not(.btn) { color: var(--blue); text-underline-offset: 3px; }
 .prose__date { color: var(--muted); }
-.todo { padding: 0 4px; background: var(--blue-soft); color: var(--navy); border-radius: var(--r-sm); }
 .pd { display: grid; gap: var(--sp-4); margin-top: var(--sp-5); }
 .pd li { padding: var(--sp-5); background: var(--bg-soft); border-radius: var(--r); }
 .pd h3 { margin-bottom: var(--sp-3); font-size: var(--fs-lg); }
