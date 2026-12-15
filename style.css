@@ -154,12 +154,13 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 .hero h1 { max-width: 17ch; color: var(--on-dark); font-size: var(--fs-h1); line-height: 1.12; }
 .hero p { max-width: 40ch; color: var(--on-dark-2); font-size: var(--fs-md); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-1); }
-.hero__dots { display: flex; gap: var(--sp-1); margin-top: var(--sp-3); margin-left: -4px; }
-.hero__dots button { position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: var(--on-dark-2); font-size: 24px; cursor: pointer; transition: color var(--dur) var(--ease); }
+.hero__dots { display: flex; gap: var(--sp-1); margin-top: var(--sp-3); margin-left: -6px; }
+.hero__dots button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--on-dark-2); font-size: 34px; cursor: pointer; transition: color var(--dur) var(--ease); }
 .hero__dots iconify-icon { display: block; }
 /* шестерёнка заполняется оранжевым снизу вверх за время слайда (--slide ставит скрипт) */
 .hero__dots button > span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--orange); clip-path: inset(100% 0 0 0); }
-.hero__dots button:hover, .hero__dots button[aria-current] { color: var(--on-dark); }
+.hero__dots button:hover { color: var(--on-dark); }
+.hero__dots button[aria-current] { color: var(--orange); }
 .hero__dots button[aria-current] > span { animation: gear-fill var(--slide, 6s) linear both; }
 .hero__dots button:focus-visible { outline-color: var(--on-dark); outline-offset: -2px; border-radius: 50%; }
 @keyframes gear-fill { to { clip-path: inset(0 0 0 0); } }
@@ -532,14 +533,22 @@ iconify-icon { display: inline-block; width: 1em; height: 1em; flex: none; }
 /* Движение: у каждой анимации своя задача. Первый экран собирается по порядку, блоки проявляются при прокрутке,
    смена слайда с лёгким приближением. При «уменьшить движение» и в версии для слабовидящих всё стоит на месте. */
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes hero-in { from { opacity: 0; transform: translateY(32px); } }
+@keyframes strip-in { from { transform: skewX(-24deg) translateY(-100%); } }
+@keyframes fade-in { from { opacity: 0; } }
 @keyframes slide-drift { from { transform: scale(1.12) translateX(2%); } to { transform: scale(1.02) translateX(0); } }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  :root:not(.a11y) .hero__body > * { animation: rise 0.8s var(--ease-out) both; }
-  :root:not(.a11y) .hero__body > :nth-child(2) { animation-delay: 0.1s; }
-  :root:not(.a11y) .hero__body > :nth-child(3) { animation-delay: 0.2s; }
-  :root:not(.a11y) .hero__body > :nth-child(4) { animation-delay: 0.3s; }
-  :root:not(.a11y) .dirs__list li { animation: rise 0.7s var(--ease-out) both; animation-delay: calc(0.3s + var(--n, 0) * 0.05s); }
+  /* первый экран собирается по очереди: полоса, заголовок, текст, кнопки, шестерёнки, стрелка, карточки */
+  :root:not(.a11y) .hero::before { animation: strip-in 0.7s var(--ease-out) both; }
+  :root:not(.a11y) :is(.hero__body h1, .hero__body > p, .hero__body .actions > *, .hero__dots) { animation: hero-in 0.9s var(--ease-out) both; }
+  :root:not(.a11y) .hero__body h1 { animation-delay: 0.15s; }
+  :root:not(.a11y) .hero__body > p { animation-delay: 0.35s; }
+  :root:not(.a11y) .hero__body .actions > :first-child { animation-delay: 0.55s; }
+  :root:not(.a11y) .hero__body .actions > :nth-child(2) { animation-delay: 0.67s; }
+  :root:not(.a11y) .hero__dots { animation-delay: 0.8s; }
+  :root:not(.a11y) .hero__next { animation: fade-in 0.6s var(--ease-out) 0.9s both; }
+  :root:not(.a11y) .dirs__list li { animation: rise 0.7s var(--ease-out) both; animation-delay: calc(0.95s + var(--n, 0) * 0.07s); }
   .dirs__list li:nth-child(2) { --n: 1; } .dirs__list li:nth-child(3) { --n: 2; } .dirs__list li:nth-child(4) { --n: 3; }
   .dirs__list li:nth-child(5) { --n: 4; } .dirs__list li:nth-child(6) { --n: 5; }
   /* смена слайда: новый кадр заходит косой шторкой справа (наклон как у оранжевого уголка), кадр медленно наезжает */
